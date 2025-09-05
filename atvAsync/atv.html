@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade função async</title>
+</head>
+<body>
+    <header>Viajar mais</header>
+
+    <h1>Escolha um destino:</h1>
+
+    <ul>
+     <div class="imagem">   
+    <li><img src ="salvador.jpg"width="200" height="100" onclick="mostrar('salvador')"> <br> Salvador - BA</li>
+    </div>
+    <div class="imagem">
+    <li><img src ="natal.jpg"width="200" height="100" onclick="mostrar('natal')"> <br> Natal - RN</li>
+    </div>
+    <div class="imagem">
+    <li><img src ="chile.jpg"width="200" height="100" onclick="mostrar('santiago')"> <br> Santiago - Chile</li>
+    </div>
+    <div class="imagem">
+    <li><img src ="argentina.jpg"width="200" height="100" onclick="mostrar('argentina')"> <br> Buenos Aires - Argentina</li>
+    </div>
+    </ul>
+
+<div id="texto"></div>
+
+
+    <footer>© 2025 Viajar Mais.</footer>
+
+    <script>
+
+        async function mostrar(lugar) {
+            
+            try{
+                document.getElementById("texto").innerHTML="carregando..."
+        await new Promise (resolve => setTimeout(resolve, 1100))
+
+        let mensagem = {
+                "salvador": "Salvador é uma cidade cheia de história, cultura e ritmo, marcada pela influência africana e pelo colorido do Pelourinho. Suas ruas são animadas por músicas como o samba e o axé, e sua gastronomia exala sabores baianos, como a moqueca. A cidade é banhada pelo mar e possui praias encantadoras, além de um clima tropical o ano inteiro. Seu Carnaval é um dos maiores e mais vibrantes do mundo, celebrando a alegria e a diversidade. ",
+                "natal": "Natal, capital do Rio Grande do Norte, é uma cidade encantadora conhecida por suas praias paradisíacas e dunas impressionantes. Com clima tropical, oferece um ambiente perfeito para turismo durante o ano todo. Destaca-se também pelo Forte dos Reis Magos, marco histórico à beira-mar. Sua cultura vibrante e gastronomia rica completam o charme do destino.",
+                "santiago": "Santiago, a capital do Chile, é uma cidade vibrante e moderna, cercada pela imponente Cordilheira dos Andes. Suas ruas misturam arquitetura colonial com arranha-céus contemporâneos, oferecendo uma rica cena cultural e gastronômica. Com parques, museus e praças, Santiago também é um ponto de acesso para explorar vinícolas e paisagens naturais. O clima mediterrâneo e a proximidade com a natureza tornam a cidade única e acolhedora.",
+                "argentina": "Buenos Aires, capital da Argentina, é uma cidade vibrante e cosmopolita, famosa por sua arquitetura elegante e bairros charmosos como San Telmo e La Boca. Conhecida como a “Paris da América do Sul”, oferece uma rica cena cultural, com teatros, cafés e música de tango. Seus amplos parques e avenidas largas convidam a longas caminhadas. A gastronomia local, especialmente as carnes e vinhos, é um destaque imperdível."
+
+        };
+            document.getElementById("texto").innerHTML=mensagem[lugar] 
+
+                 
+        }
+        catch(erro){
+            document.getElementById("texto").innerHTML="erro: "+ erro.message
+
+        }
+     }
+    </script>
+
+    <style>
+        li :hover{
+            cursor: pointer;            
+        }
+
+        ul{
+            color: aliceblue;
+            display: flex;
+        }
+
+        .imagem{            
+            padding: 2px; 
+            margin-left: 10px;
+            margin-right: 10px;
+            background-color: black;
+
+        }
+
+        body{
+            background-color: aliceblue;
+            font-family: 'Comic Sans Ms', Verdana, Tahoma, sans-serif;
+        }
+
+
+
+    </style>
+
+</body>
+</html>
